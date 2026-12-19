@@ -7,7 +7,7 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="640" Width="960"
         WindowStartupLocation="CenterScreen"
-        Background="{StaticResource }">
+        Background="{StaticResource AccentBrush }">
         
     <Grid>
         <Frame x:Name="MainFrame" NavigationUIVisibility="Hidden"/>    

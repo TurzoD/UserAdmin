@@ -26,3 +26,6 @@ C:\Users\farka\Desktop\Új mappa\C# Wpf\UserAdmin\UserAdmin\obj\Debug\net10.0-wi
 C:\Users\farka\Desktop\Új mappa\C# Wpf\UserAdmin\UserAdmin\obj\Debug\net10.0-windows\UserAdmin.pdb
 C:\Users\farka\Desktop\Új mappa\C# Wpf\UserAdmin\UserAdmin\obj\Debug\net10.0-windows\UserAdmin.genruntimeconfig.cache
 C:\Users\farka\Desktop\Új mappa\C# Wpf\UserAdmin\UserAdmin\obj\Debug\net10.0-windows\ref\UserAdmin.dll
+C:\Users\farka\Desktop\Új mappa\C# Wpf\UserAdmin\UserAdmin\obj\Debug\net10.0-windows\Views\RegisterPage.g.cs
+C:\Users\farka\Desktop\Új mappa\C# Wpf\UserAdmin\UserAdmin\obj\Debug\net10.0-windows\App.baml
+C:\Users\farka\Desktop\Új mappa\C# Wpf\UserAdmin\UserAdmin\obj\Debug\net10.0-windows\Views\RegisterPage.baml
