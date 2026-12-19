@@ -10,6 +10,8 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using UserAdmin.Models;
+using UserAdmin.Services;
 
 namespace UserAdmin.Views
 {
@@ -18,6 +20,7 @@ namespace UserAdmin.Views
     /// </summary>
     public partial class RegisterPage : Page
     {
+        private readonly UserDbService _userDbService = new UserDbService();        // read only olyan mint a const csak ezt lehet alkalmazni objektumokra tömbökre is stb míg a const csak primitiv tipra  pl int bool stb
         public RegisterPage()
         {
             InitializeComponent();
@@ -25,6 +28,45 @@ namespace UserAdmin.Views
 
         private void Register_Click(object sender, RoutedEventArgs e)
         {
+            var username = UserNameBox.Text.Trim();
+            var email = EmailBox.Text.Trim();
+            var password = PasswordBoxInput.Password.Trim();
+            var confirmpassword = PasswordBoxConfirm.Password.Trim();
+
+            if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(email) ||
+                string.IsNullOrWhiteSpace(password) || string.IsNullOrWhiteSpace(confirmpassword))
+            {
+                ErrorText.Text = "minden mező kitöltése kötelező!";
+                ErrorText.Visibility = Visibility.Visible;
+                return;
+            }
+
+            if (password.Length < 6)
+            {
+                ErrorText.Text = "A jelszó minimum 6 karakterből kell hogy álljon!";
+                ErrorText.Visibility = Visibility.Visible;
+                return;
+            }
+
+            if (password != confirmpassword)
+            {
+                ErrorText.Text = "A két jelszó nem egyezik";
+                ErrorText.Visibility = Visibility.Visible;
+                return;
+            }
+
+            var user = new User
+            {
+                UserName = username,
+                Email=email,
+                Password=password,
+                RegisterdAt= DateTime.Now,
+
+            };
+
+            _userDbService.Add(user);
+
+            MessageBox.Show("Sikeres Regisztráció!");
 
         }
 
